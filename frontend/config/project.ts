@@ -1,0 +1,25 @@
+export const project = {
+  name: "Habits Garden",
+  tagline: "Turn small routines into visible progress and growing streaks.",
+  description: "An independent gamified habit-tracking MVP for goals, daily check-ins, streaks, reminders, milestones, and progress analytics.",
+  entity: "Habit",
+  plural: "Habits",
+  statuses: ["planned", "active", "paused", "completed"],
+  defaultStatus: "planned",
+  actions: [
+    { key: "start", label: "Start habit", status: "active" },
+    { key: "pause", label: "Pause", status: "paused" },
+    { key: "resume", label: "Resume", status: "active" },
+    { key: "complete", label: "Complete", status: "completed" },
+  ],
+  fields: [
+    { key: "frequency", label: "Frequency", type: "text" },
+    { key: "targetPerWeek", label: "Weekly target", type: "number" },
+    { key: "category", label: "Category", type: "text" },
+    { key: "reminderTime", label: "Reminder time", type: "text" },
+    { key: "startDate", label: "Start date", type: "date" },
+    { key: "streakGoal", label: "Streak goal", type: "number" },
+  ],
+  children: ["Daily check-ins", "Goals", "Streaks", "Milestones", "Reflections"],
+  delegate: "habit",
+} as const;

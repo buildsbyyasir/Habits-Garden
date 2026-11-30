@@ -1,0 +1,31 @@
+services:
+  python:
+    build:
+      context: ./python-service
+    restart: unless-stopped
+    ports:
+      - "8108:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: local_root_change_me
+      MYSQL_DATABASE: habitsgarden
+      MYSQL_USER: habitsgarden
+      MYSQL_PASSWORD: habitsgarden_local
+    ports:
+      - "3314:3306"
+    volumes:
+      - habitsgarden-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uhabitsgarden", "-phabitsgarden_local"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  habitsgarden-mysql:
